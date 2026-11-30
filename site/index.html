@@ -460,6 +460,8 @@ document.querySelectorAll(".bf[data-to]").forEach(function (a) {
   function tick() {
     ts.forEach(function (t) {
       var s = Math.max(0, Math.floor((new Date(t.getAttribute("data-end")).getTime() - Date.now()) / 1000));
+      var box = t.closest(".show.promo");
+      if (!s && box) { box.style.display = "none"; return; }   // акция кончилась, а сборка ещё старая — прячем
       var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
       t.textContent = "до конца: " + (d ? d + " д " : "") + pad(h) + ":" + pad(m) + ":" + pad(s % 60);
     });
