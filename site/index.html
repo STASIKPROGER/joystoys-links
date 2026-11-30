@@ -310,16 +310,16 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
     <p>Два магазина в Алматы и доставка по всему Казахстану. Упакуем так, что никто не узнает, что внутри.</p>
   </header>
 
-{{BF}}  <a class="tg" href="https://t.me/+8op2RCbaCPpkOTc6">
-    <span class="shine" aria-hidden="true"></span>
-    <span class="ico"><svg><use href="#tg"/></svg></span>
-    <span><b>Скидки и подборки в&nbsp;Telegram</b><small>канал Joys Toys · подпишитесь</small></span>
-    <span class="go"><svg><use href="#arr"/></svg></span>
-  </a>
-  <a class="go-shop" href="{{SITE}}/?{{UTM}}main">
+{{BF}}  <a class="go-shop" href="{{SITE}}/?{{UTM}}main">
     <span class="shine" aria-hidden="true"></span>
     <span class="ico"><img src="assets/icon-180.png" alt="" width="44" height="44"></span>
     <span><b>Перейти в магазин</b><small>joystoys.kz · {{TOTAL}} в наличии</small></span>
+    <span class="go"><svg><use href="#arr"/></svg></span>
+  </a>
+  <a class="tg" href="https://t.me/+8op2RCbaCPpkOTc6">
+    <span class="shine" aria-hidden="true"></span>
+    <span class="ico"><svg><use href="#tg"/></svg></span>
+    <span><b>Скидки и подборки в&nbsp;Telegram</b><small>канал Joys Toys · подпишитесь</small></span>
     <span class="go"><svg><use href="#arr"/></svg></span>
   </a>
   <nav class="quick">
@@ -460,6 +460,8 @@ document.querySelectorAll(".bf[data-to]").forEach(function (a) {
   function tick() {
     ts.forEach(function (t) {
       var s = Math.max(0, Math.floor((new Date(t.getAttribute("data-end")).getTime() - Date.now()) / 1000));
+      var box = t.closest(".show.promo");
+      if (!s && box) { box.style.display = "none"; return; }   // акция кончилась, а сборка ещё старая — прячем
       var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
       t.textContent = "до конца: " + (d ? d + " д " : "") + pad(h) + ":" + pad(m) + ":" + pad(s % 60);
     });
