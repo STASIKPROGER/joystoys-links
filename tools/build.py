@@ -68,6 +68,15 @@ def iso_kz(s):
     return s if re.search(r"[+-]\d\d:\d\d$|Z$", s) else s + "+05:00"
 
 
+def ended(s, now=None):
+    """Срок акции (как в data-promo-end сайта) уже прошёл по Алматы. Не разобрали — не прошёл."""
+    try:
+        t = datetime.datetime.fromisoformat(iso_kz(s).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return t <= (now or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))))
+
+
 def cut(page, start, end):
     i, j = page.find(start), page.find(end)
     block = page[i:j] if 0 <= i < j else ""
@@ -146,6 +155,8 @@ def promo_sections(page):
         items = cards(sec, "psec")
         if not (title and items):
             continue
+        if end and ended(end.group(1)):
+            continue                       # срок акции прошёл, а главная сайта ещё со старой витриной (Штаб 01.12)
         e = html.escape
         all_href, all_text = (allm.group(1), text(allm.group(2)).rstrip(" →")) if allm else ("/", "Все товары акции")
         out.append(
